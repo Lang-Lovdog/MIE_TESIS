@@ -383,10 +383,10 @@ def perform_search_fixed_s_tau(
                 best_solution, best_fitness = result
             #### Creación de un genético simple para minimización de la función ff
             #### Imprimir solución
-            print(f"Solución: {best_solution}, Fitness: {best_fitness}, Registro: {ridx}, Iteración {fidx}")
             AH3, AF3, AF5, A3N3, AD5 = best_solution
             avalores  = V_liftingHess_eig_lambda(AH3, AF3, AF5, A3N3, AD5, tau, s)
             potencial = V_lifting_lambda        (AH3, AF3, AF5, A3N3, AD5, tau, s)
+            print(f"Solución: {best_solution}, V={potencial} Fitness: {best_fitness}, Registro: {ridx}, Iteración {fidx}")
             found_solutions.append({
                 "V"         : potencial       ,
                 "fitness"   : best_fitness    ,
@@ -469,10 +469,10 @@ def _perform_search_fixed_s_tau(
                 best_solution, best_fitness = result
             #### Creación de un genético simple para minimización de la función ff
             #### Imprimir solución
-            print(f"Solución: {best_solution}, Fitness: {best_fitness}, Registro: {ridx}, Iteración {fidx}")
             AH3, AF3, AF5, A3N3, AD5 = best_solution
             avalores  = V_liftingHess_eig_lambda(AH3, AF3, AF5, A3N3, AD5, tau, s)
             potencial = V_lifting_lambda        (AH3, AF3, AF5, A3N3, AD5, tau, s)
+            print(f"Solución: {best_solution}, V={potencial} Fitness: {best_fitness}, Registro: {ridx}, Iteración {fidx}")
             found_solutions.append({
                 "V"         : potencial       ,
                 "fitness"   : best_fitness    ,

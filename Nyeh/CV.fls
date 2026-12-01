@@ -225,6 +225,7 @@ INPUT ./CV.aux
 INPUT ./CV.aux
 INPUT CV.aux
 OUTPUT CV.aux
+INPUT /opt/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map
 INPUT /opt/texlive/2026/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm
 INPUT /opt/texlive/2026/texmf-dist/tex/latex/graphics/color.sty
 INPUT ./CV.out

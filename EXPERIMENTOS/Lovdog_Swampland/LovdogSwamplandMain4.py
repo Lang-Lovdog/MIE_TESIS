@@ -5,7 +5,7 @@ dst_dir=""
 recover=False
 _parallel=True
 _parallel_size=1
-_parallel_cpu_load=0.26
+_parallel_cpu_load=0.23
 
 def sys_notibash_log(simulation, startend=True):
     import datetime
@@ -49,10 +49,20 @@ params_umda = {
     "selection_ratio" : [i/100 for i in range(1, 100, 2)]
 }
 
+##params_pbil = {
+##    "epoch"           : [50, 100, 200, 300, 400],
+##    "pop_size"        : [20,  60, 100, 140, 180, 220, 260, 300],
+##    "learning_rate"   : [i/100.00 for i in range(1, 200, 1)]
+##}
 params_pbil = {
-    "epoch"           : [50, 100, 200, 300, 400],
-    "pop_size"        : [20,  60, 100, 140, 180, 220, 260, 300],
-    "learning_rate"   : [i/100.00 for i in range(1, 200, 1)]
+    # --- existentes (comportamiento previo) ---
+    "epoch"         : [50, 100, 200, 300, 400],
+    "pop_size"      : [20, 60, 100, 140, 180, 220, 260, 300],
+    "learning_rate" : [i / 100.00 for i in range(1, 200, 1)],
+    # --- nuevos (PBIL_C) ---
+    "sigma_mode"    : ["relaxed", "instantaneous", "constant"],
+    "sigma_init"    : [None, 0.02, 0.05, 0.1, 0.25],
+    "K"             : [None, 10, 25, 50],
 }
 
 params_aco = {
@@ -123,11 +133,36 @@ def build_grid(model, params):
                for sr in params["selection_ratio"]:
                    built_params.append({"epoch":ep, "pop_size":ps, "selection_ratio":sr})
 
+    ###if model == "PBIL":
+    ###    for ep in params["epoch"]:
+    ###        for ps in params["pop_size"]:
+    ###            for lr in params["learning_rate"]:
+    ###                built_params.append({"epoch":ep, "pop_size":ps, "learning_rate":lr})
     if model == "PBIL":
+        seen = set()
         for ep in params["epoch"]:
             for ps in params["pop_size"]:
                 for lr in params["learning_rate"]:
-                    built_params.append({"epoch":ep, "pop_size":ps, "learning_rate":lr})
+                    for sm in params["sigma_mode"]:
+                        for si in params["sigma_init"]:
+                            for k in params["K"]:
+                                # K efectivo: None → ps//2, y se satura en ps
+                                k_eff = k if k is not None else max(1, ps // 2)
+                                k_eff = min(k_eff, ps)
+                                # Con 'constant', K es irrelevante
+                                key = (ep, ps, lr, sm, si,
+                                       k_eff if sm != "constant" else None)
+                                if key in seen:
+                                    continue
+                                seen.add(key)
+                                built_params.append({
+                                    "epoch"        : ep,
+                                    "pop_size"     : ps,
+                                    "learning_rate": lr,
+                                    "sigma_mode"   : sm,
+                                    "sigma_init"   : si,
+                                    "K"            : k,
+                                })
 
     if model == "ACO":
         for ep in params["epoch"]:
